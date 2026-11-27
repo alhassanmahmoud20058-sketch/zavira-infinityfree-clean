@@ -1,3 +1,4 @@
+
 name: Build ZAVIRA for InfinityFree
 
 on:
@@ -5,7 +6,7 @@ on:
   push:
     paths:
       - 'zavira-source.zip'
-      - '.github/workflows/build.yml'
+      - '.github/workflows/main.yml'
 
 jobs:
   build:
@@ -19,7 +20,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: ''
 
       - name: Extract ZAVIRA source
         run: |
@@ -28,7 +28,7 @@ jobs:
           unzip -q zavira-source.zip -d site
           test -f site/package.json
 
-      - name: Install dependencies
+      - name: Fix dependency conflict and install
         working-directory: site
         run: |
           npm pkg set 'devDependencies.esbuild=^0.28.2'
